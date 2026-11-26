@@ -1,0 +1,11 @@
+services:
+  vision:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      CAMERA_SOURCE: ${CAMERA_SOURCE:-}
+    volumes:
+      - ./data/calibration:/app/data/calibration
